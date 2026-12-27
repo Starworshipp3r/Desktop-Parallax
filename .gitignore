@@ -5,6 +5,7 @@
 *.suo
 /.tools/
 /artifacts/
-TestResults//docs/Environment.md
+TestResults/
+/docs/Environment.md
 /docs/Validation.md
 *.log
