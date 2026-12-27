@@ -6,7 +6,7 @@ Inspired by the wallpaper motion in Smart Launcher on Android. Built for Windows
 
 ## Get started
 
-1. Open **Releases** on the right side of this repository and download `DesktopParallax-win-x64.zip` from the latest release.
+1. [Download Desktop Parallax for Windows x64](https://github.com/Starworshipp3r/Desktop-Parallax/releases/latest/download/DesktopParallax-win-x64.zip) or read the [release notes](https://github.com/Starworshipp3r/Desktop-Parallax/releases/latest).
 2. Extract the ZIP somewhere you want to keep it and run **DesktopParallax.exe**. It includes the .NET runtime. There's no installer or administrator prompt required by the app.
 3. Move the pointer over your wallpaper. Double-click the overlapping rectangles in the system tray to open Settings. If you don't see the icon, check the hidden icons menu.
 
