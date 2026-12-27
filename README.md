@@ -16,6 +16,8 @@ The executable is unsigned. Windows may display a warning when you first open it
 
 Pick a wallpaper or slideshow in Windows as usual. Windows still controls the folder, timing, and shuffle. Desktop Parallax reads the original local image when available and draws a separate layer behind the icons. It never edits your pictures or changes your wallpaper settings.
 
+Select **Use colored tray icon** in Settings for rounded mint and blue frames. Clear it to return to the monochrome outline that follows your taskbar theme. Switching takes effect immediately.
+
 Right-click the tray icon to **Pause animation**, disable the effect, or **Exit**. Closing Settings leaves the app running. Startup is optional and off by default.
 
 ## Tune the motion

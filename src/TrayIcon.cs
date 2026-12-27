@@ -36,10 +36,13 @@ internal sealed class TrayIcon : IDisposable
     public readonly int Restart = RegisterWindowMessage("TaskbarCreated");
     IconData data;
     bool installed;
-    (int Size, bool DarkInk) glyph;
 
-    public TrayIcon(nint window)
+    (int Size, bool DarkInk, bool Colored) glyph;
+    public bool Colored => glyph.Colored;
+
+    public TrayIcon(nint window, bool colored)
     {
+
         data = new IconData
         {
             Size = Marshal.SizeOf<IconData>(),
@@ -51,16 +54,17 @@ internal sealed class TrayIcon : IDisposable
             Title = "",
             Info = ""
         };
-        RefreshGlyph();
+        RefreshGlyph(colored);
         Install();
     }
 
-    public void RefreshGlyph()
+    public void RefreshGlyph(bool colored)
     {
         var size = Math.Clamp(Native.GetSystemMetrics(49), 16, 128);
-        var darkInk = TrayGlyph.LightTaskbar;
-        if (glyph == (size, darkInk)) return;
-        var next = TrayGlyph.Create(size, darkInk);
+
+        bool darkInk = !colored && TrayGlyph.LightTaskbar;
+        if (glyph == (size, darkInk, colored)) return;
+        var next = TrayGlyph.Create(size, darkInk, colored);
         if (next == 0)
         {
             if (data.Icon == 0) ExtractIconEx(Environment.ProcessPath!, 0, 0, out data.Icon, 1);
@@ -68,7 +72,7 @@ internal sealed class TrayIcon : IDisposable
         }
         var old = data.Icon;
         data.Icon = next;
-        glyph = (size, darkInk);
+        glyph = (size, darkInk, colored);
         if (installed && !Shell_NotifyIcon(1, ref data)) Install();
         if (old != 0) DestroyIcon(old);
     }

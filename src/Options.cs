@@ -15,6 +15,7 @@ internal sealed class Options
     public bool Obscured { get; set; } = true;
     public bool Fullscreen { get; set; } = true;
     public bool Center { get; set; } = true;
+    public bool ColoredTrayIcon { get; set; }
     public static string FileName => Path.Combine(Log.Folder, "settings.json");
 
     public static Options Load()

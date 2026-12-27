@@ -36,7 +36,7 @@ internal sealed class Tray : IDisposable
         Native.SetWindowText(events.Handle, "Desktop Parallax events");
         events.AddHook(Message);
         save.Tick += (_, _) => Save();
-        icon = new TrayIcon(events.Handle);
+        icon = new TrayIcon(events.Handle, engine.Settings.ColoredTrayIcon);
         retry.Tick += (_, _) => InstallIcon();
         if (!icon.Installed) retry.Start();
         events.AddHook(TrayMessage);
@@ -74,10 +74,10 @@ internal sealed class Tray : IDisposable
         switch (msg)
         {
             case 0x0010: handled = true; Application.Current.Dispatcher.BeginInvoke(() => Application.Current.Shutdown()); break;
-            case 0x031A: icon.RefreshGlyph(); break;
-            case 0x001A: icon.RefreshGlyph(); engine.Changed(); break;
+            case 0x031A: icon.RefreshGlyph(engine.Settings.ColoredTrayIcon); break;
+            case 0x001A: icon.RefreshGlyph(engine.Settings.ColoredTrayIcon); engine.Changed(); break;
             case 0x007E:
-            case 0x02E0: icon.RefreshGlyph(); engine.Changed(true); break;
+            case 0x02E0: icon.RefreshGlyph(engine.Settings.ColoredTrayIcon); engine.Changed(true); break;
             case 0x0218 when wp == 18 || wp == 7: engine.Changed(true); break;
         }
         return 0;
@@ -97,6 +97,7 @@ internal sealed class Tray : IDisposable
 
     void Update(bool paused, bool persist = true)
     {
+        if (icon.Colored != engine.Settings.ColoredTrayIcon) icon.RefreshGlyph(engine.Settings.ColoredTrayIcon);
         engine.Apply(paused);
         icon.Update(!engine.Settings.Enabled ? "Desktop Parallax (disabled)" :
             paused ? "Desktop Parallax (paused)" : "Desktop Parallax");

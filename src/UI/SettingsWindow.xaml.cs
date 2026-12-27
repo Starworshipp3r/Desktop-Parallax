@@ -22,6 +22,8 @@ internal partial class SettingsWindow : Window
             slider.ValueChanged += (_, _) => Apply();
         foreach (var box in new[] { Covered, Fullscreen, Center })
             box.Click += (_, _) => Apply();
+        ColoredTrayIcon.Checked += (_, _) => Apply();
+        ColoredTrayIcon.Unchecked += (_, _) => Apply();
         Rate.SelectionChanged += (_, _) => Apply();
         Login.Click += (_, _) => startup(Login.IsChecked == true);
     }
@@ -40,6 +42,7 @@ internal partial class SettingsWindow : Window
         Covered.IsChecked = o.Obscured;
         Fullscreen.IsChecked = o.Fullscreen;
         Center.IsChecked = o.Center;
+        ColoredTrayIcon.IsChecked = o.ColoredTrayIcon;
         SyncStartup();
         updating = false;
     }
@@ -56,6 +59,7 @@ internal partial class SettingsWindow : Window
         o.Obscured = Covered.IsChecked == true;
         o.Fullscreen = Fullscreen.IsChecked == true;
         o.Center = Center.IsChecked == true;
+        o.ColoredTrayIcon = ColoredTrayIcon.IsChecked == true;
         changed();
     }
 

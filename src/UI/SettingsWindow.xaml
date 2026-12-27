@@ -40,6 +40,7 @@
             <CheckBox Margin="0,2" x:Name="Covered" Content="Pause when the desktop is obscured"/>
             <CheckBox Margin="0,2" x:Name="Fullscreen" Content="Pause during fullscreen applications"/>
             <CheckBox Margin="0,2" x:Name="Center" Content="Return to center when the cursor leaves the desktop"/>
+            <CheckBox Margin="0,2" x:Name="ColoredTrayIcon" Content="Use colored tray icon"/>
             <CheckBox Margin="0,2" x:Name="Login" Content="Start with Windows"/>
             <DockPanel Margin="0,18,0,0" LastChildFill="False">
                 <Button Content="Reset to defaults" Click="Reset" Padding="14,6"/>

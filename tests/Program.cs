@@ -35,6 +35,11 @@ class Checks
     }
     static async Task Run(bool live)
     {
+        var legacy = System.Text.Json.JsonSerializer.Deserialize<Options>("{}");
+        Assert(!legacy.ColoredTrayIcon, "existing settings use monochrome by default");
+        legacy.ColoredTrayIcon = true;
+        var saved = System.Text.Json.JsonSerializer.Serialize(legacy);
+        Assert(System.Text.Json.JsonSerializer.Deserialize<Options>(saved).ColoredTrayIcon, "colored tray preference persists");
         Assert(Motion.Target(0, 2560, 25) == 25 && Motion.Target(2559, 2560, 25) == -25, "opposite direction");
         Assert(Motion.Zoom(103, 25, 15, 2560, 1440) == 1.03 && Motion.Zoom(100, 100, 100, 800, 600) > 1.33, "overscan");
         Assert(Motion.Reveal(0) == 0 && Motion.Reveal(350) == .5 && Motion.Reveal(700) == 1 &&
